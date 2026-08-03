@@ -1,3 +1,14 @@
+#!/bin/bash
+# Updates and upgrades all system packages to their latest versions.
+
 set +e
-sudo apt update -y
-sudo apt upgrade -y
+
+echo "=== Updating and Upgrading System Packages ==="
+
+echo "--- Updating package lists ---"
+sudo apt-get update -y
+
+echo "--- Upgrading installed packages ---"
+sudo apt-get upgrade -y
+
+echo "update_and_upgrade.sh complete."

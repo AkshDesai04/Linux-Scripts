@@ -1,49 +1,33 @@
-set +e
-echo "--- Installing Linux Tools ---"
+#!/bin/bash
+# Installs essential Linux command-line utilities, system monitoring tools,
+# file managers, and network diagnostics.
 
-sudo apt install -y htop
-sudo apt install -y net-tools
-sudo apt install -y openssh-server
-sudo apt install -y gedit
-sudo apt install -y tmux
-sudo apt install -y neofetch
-sudo apt install -y top
-sudo apt install -y iotop
+set +e
+
+echo "=== Installing Linux Tools ==="
+
+echo "--- Installing system monitoring tools ---"
+sudo apt-get install -y htop atop btop glances powertop iotop
+
+echo "--- Installing network tools ---"
+sudo apt-get install -y net-tools openssh-server nmap traceroute dnsutils
+
+echo "--- Installing file management and search tools ---"
+sudo apt-get install -y ncdu tree ranger mc bat ripgrep fzf silversearcher-ag \
+    fd-find eza lsd duf jq xclip tldr
+
+echo "--- Installing system utilities ---"
+sudo apt-get install -y gedit tmux neofetch inxi hardinfo stacer bleachbit \
+    gparted timeshift
 
 echo "--- Installing lm-sensors ---"
-sudo apt install -y lm-sensors
-yes | sudo sensors-detect
+sudo apt-get install -y lm-sensors
+# --auto safely detects sensors without prompting to load risky kernel modules
+sudo sensors-detect --auto
 
-echo "--- Installing More Linux Tools ---"
-sudo apt install -y atop
-sudo apt install -y glances
-sudo apt install -y powertop
-sudo apt install -y ncdu
-sudo apt install -y inxi
-sudo apt install -y hardinfo
-sudo apt install -y stacer
-sudo apt install -y bleachbit
-sudo apt install -y tree
-sudo apt install -y jq
-sudo apt install -y xclip
-sudo apt install -y ranger
-sudo apt install -y mc
-sudo apt install -y bat
-sudo apt install -y ripgrep
-sudo apt install -y fzf
-sudo apt install -y silversearcher-ag
-sudo apt install -y tldr
-sudo apt install -y gparted
-sudo apt install -y timeshift
-sudo apt install -y btop
-sudo apt install -y nmap
-sudo apt install -y traceroute
-sudo apt install -y duf
-sudo apt install -y eza
-sudo apt install -y lsd
-sudo apt install -y fd-find # on Debian/Ubuntu, binary may be fdfind
-sudo apt install -y dnsutils # for dig and nslookup
+# On Debian/Ubuntu, 'bat' may be named 'batcat' and 'fd-find' may be 'fdfind'.
+# Create symlinks if the standard names aren't available:
+#   sudo ln -s /usr/bin/batcat /usr/local/bin/bat
+#   sudo ln -s /usr/bin/fdfind /usr/local/bin/fd
 
-# On Debian/Ubuntu, the 'bat' binary is sometimes named 'batcat'
-# If 'bat' doesn't work, try 'batcat' or create a symlink:
-# sudo ln -s /usr/bin/batcat /usr/local/bin/bat
+echo "linux_tools.sh complete."
